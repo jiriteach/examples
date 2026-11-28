@@ -17,11 +17,11 @@ fi
 clear
 
 echo ""
-echo -e "${YELLOW}==========================================${NC}"
+echo -e "${YELLOW}------------------------------------------${NC}"
 echo -e "${YELLOW} Docker & Filebrowser Installation Script ${NC}"
 echo -e "${YELLOW} -- Created by Jithen Singh.              ${NC}"
 echo -e "${YELLOW} -- V1.0.                                 ${NC}"
-echo -e "${YELLOW}==========================================${NC}"
+echo -e "${YELLOW}------------------------------------------${NC}"
 echo ""
 
 # --- Functions ---
@@ -77,14 +77,14 @@ install_filebrowser() {
 
     
     # Interactive Port Selection
-    echo -e "${YELLOW}Enter web GUI port for Filebrowser Quantum (default: 8088):${NC}"
+    echo -e "${RED}Enter the web GUI port for Filebrowser Quantum (8088):${NC}"
     read -r USER_PORT
     PORT=${USER_PORT:-8088}
 
     # Architecture check
     ARCH=$(dpkg --print-architecture)
     if [ "$ARCH" != "amd64" ]; then
-        echo -e "${YELLOW}warning: architecture is not amd64 - proceeding with amd64 binary${NC}"
+        echo -e "${YELLOW}Warning - architecture is not amd64 - proceeding with amd64 binary${NC}"
     fi
 
     echo -e "${YELLOW}Downloading and installing Filebrowser Quantum ...${NC}"
@@ -143,7 +143,6 @@ EOF
     systemctl enable filebrowser
     systemctl restart filebrowser
 
-    echo ""
     echo -e "${YELLOW}Waiting for Filebrowser Quantum to initialize ...${NC}"
     sleep 3
     echo ""
@@ -152,14 +151,16 @@ EOF
     RAW_LOG=$(journalctl -u filebrowser -n 100 | grep "Generated initial admin password" | tail -n 1)
     if [ -n "$RAW_LOG" ]; then
         PASSWORD=$(journalctl -u filebrowser -n 100 | grep "Generated initial admin password" | tail -n 1 | awk '{print $NF}')
-        echo -e "${YELLOW}====================================${NC}"
-        echo -e "${YELLOW}                                         "
-        echo -e "${YELLOW} Filebrowser Quantum running ...${NC}    "
-        echo -e "${YELLOW} -- URL: http://${HOSTNAME}:${PORT}${NC} "
-        echo -e "${YELLOW} -- User: administrator${NC}             "
-        echo -e "${YELLOW} -- Password: ${GREEN}${PASSWORD}${NC}   "
-        echo -e "${YELLOW}                                         "
-        echo -e "${YELLOW}====================================${NC}"
+        echo -e "${YELLOW}--------------------------------------------${NC}"
+        echo -e "${YELLOW}                                                 "
+        echo -e "${YELLOW} Filebrowser Quantum${NC}                        "
+        echo -e "${YELLOW}                                                 "
+        echo -e "${RED} Status - Running                                   "
+        echo -e "${YELLOW} -- URL: http://${HOSTNAME}:${PORT}${NC}         "
+        echo -e "${YELLOW} -- Username: administrator${NC}                 "
+        echo -e "${YELLOW} -- Initial Password: ${GREEN}${PASSWORD}${NC}   "
+        echo -e "${YELLOW}                                                 "
+        echo -e "${YELLOW}--------------------------------------------${NC}"
     else
         echo -e "${RED}Could not find initial password. If needed - check logs manually: journalctl -u filebrowser -n 100${NC}"
     fi
@@ -169,7 +170,7 @@ EOF
 
 # --- Main Menu ---
 
-echo "--"
+echo "Option?"
 options=("Install Docker" "Install Filebrowser Quantum" "Install Both (Bundle)" "Exit")
 select opt in "${options[@]}"; do
     case $opt in
@@ -195,7 +196,7 @@ select opt in "${options[@]}"; do
 done
 
 echo ""
-echo -e "${GREEN}========================${NC}"
+echo -e "${GREEN}------------------------${NC}"
 echo -e "${GREEN} Installation Complete! ${NC}"
-echo -e "${GREEN}========================${NC}"
+echo -e "${GREEN}------------------------${NC}"
 echo ""
