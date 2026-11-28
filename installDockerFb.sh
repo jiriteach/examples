@@ -17,17 +17,18 @@ fi
 clear
 
 echo ""
-echo -e "${YELLOW}====================================================${NC}"
-echo -e "${YELLOW}       Docker & Filebrowser Installation Script     ${NC}"
-echo -e "${YELLOW}       -- Created by Jithen Singh                   ${NC}"
-echo -e "${YELLOW}       -- V1.0                                      ${NC}"
-echo -e "${YELLOW}====================================================${NC}"
+echo -e "${YELLOW}==========================================${NC}"
+echo -e "${YELLOW} Docker & Filebrowser Installation Script ${NC}"
+echo -e "${YELLOW} -- Created by Jithen Singh.              ${NC}"
+echo -e "${YELLOW} -- V1.0.                                 ${NC}"
+echo -e "${YELLOW}==========================================${NC}"
 echo ""
 
 # --- Functions ---
 
 install_docker() {
-    echo -e "${GREEN}Step 1: Installing Docker ...${NC}"
+    echo ""
+    echo -e "${GREEN}Installing Docker ...${NC}"
     echo ""
 
     apt-get update -y
@@ -45,7 +46,7 @@ install_docker() {
     apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 
     echo ""
-    echo -e "${YELLOW}configuring Docker remote access via systemd overrides ...${NC}"
+    echo -e "${YELLOW}Configuring Docker for remote access ...${NC}"
     echo ""
 
     mkdir -p /etc/systemd/system/docker.service.d
@@ -55,24 +56,24 @@ ExecStart=
 ExecStart=/usr/bin/dockerd -H fd:// -H tcp://0.0.0.0:2375
 EOF
 
-    echo -e "${YELLOW}restarting Docker ...${NC}"
-    echo ""
+    echo -e "${YELLOW}Restarting Docker ...${NC}"
 
     systemctl daemon-reload
     systemctl restart docker
     
     echo ""
-    echo -e "${YELLOW}running Docker smoketest ...${NC}"
+    echo -e "${YELLOW}Running Docker validations ...${NC}"
+    echo ""
 
     docker run --rm hello-world > /dev/null
     
     echo ""
-    echo -e "${GREEN}Docker installed and tested - installation successfull${NC}"
+    echo -e "${GREEN}Docker installed and validated - installation successfull${NC}"
 }
 
 install_filebrowser() {
-
-    echo -e "${GREEN}Step 2: Installing Filebrowser Quantum ...${NC}"
+    echo ""
+    echo -e "${GREEN}Installing Filebrowser Quantum ...${NC}"
     echo ""
 
     
@@ -169,7 +170,7 @@ EOF
 
 # --- Main Menu ---
 
-echo "Select option to install:"
+echo "-- select option to install:"
 options=("Install Docker" "Install Filebrowser Quantum" "Install Both (Bundle)" "Exit")
 select opt in "${options[@]}"; do
     case $opt in
@@ -195,7 +196,7 @@ select opt in "${options[@]}"; do
 done
 
 echo ""
-echo -e "${GREEN}====================================================${NC}"
-echo -e "${GREEN}          Installation Complete!                  ${NC}"
-echo -e "${GREEN}====================================================${NC}"
+echo -e "${GREEN}========================${NC}"
+echo -e "${GREEN} Installation Complete! ${NC}"
+echo -e "${GREEN}========================${NC}"
 echo ""
