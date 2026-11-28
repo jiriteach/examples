@@ -67,7 +67,7 @@ EOF
 
     docker run --rm hello-world > /dev/null
     
-    echo -e "${GREEN}Docker installed, configurred and validated!${NC}"
+    echo -e "${GREEN}Docker installed, configured and validated!${NC}"
 }
 
 install_filebrowser() {
@@ -77,7 +77,7 @@ install_filebrowser() {
 
     
     # Interactive Port Selection
-    echo -e "${RED}Enter the web GUI port for Filebrowser Quantum (8088):${NC}"
+    echo -e "${RED}Filebrowser Quantum running port? (8088):${NC}"
     read -r USER_PORT
     PORT=${USER_PORT:-8088}
 
@@ -152,20 +152,17 @@ EOF
     if [ -n "$RAW_LOG" ]; then
         PASSWORD=$(journalctl -u filebrowser -n 100 | grep "Generated initial admin password" | tail -n 1 | awk '{print $NF}')
         echo -e "${YELLOW}--------------------------------------------${NC}"
-        echo -e "${YELLOW}                                                 "
         echo -e "${YELLOW} Filebrowser Quantum${NC}                        "
         echo -e "${YELLOW}                                                 "
-        echo -e "${RED} Status - Running                                   "
+        echo -e "${YELLOW} Status - ${RED}Running${NC}                     "
         echo -e "${YELLOW} -- URL: http://${HOSTNAME}:${PORT}${NC}         "
         echo -e "${YELLOW} -- Username: administrator${NC}                 "
-        echo -e "${YELLOW} -- Initial Password: ${GREEN}${PASSWORD}${NC}   "
-        echo -e "${YELLOW}                                                 "
+        echo -e "${YELLOW} -- Initial Password: ${RED}${PASSWORD}${NC}   "
         echo -e "${YELLOW}--------------------------------------------${NC}"
     else
         echo -e "${RED}Could not find initial password. If needed - check logs manually: journalctl -u filebrowser -n 100${NC}"
     fi
 
-    echo ""
 }
 
 # --- Main Menu ---
