@@ -10,7 +10,7 @@ NC='\033[0m' # No Color
 # Ensure script is run as root
 if [[ $EUID -ne 0 ]]; then
    echo ""
-   echo -e "${RED}this script must be run as root${NC}"
+   echo -e "${RED}This script must be run as root${NC}"
    exit 1
 fi
 
@@ -62,13 +62,12 @@ EOF
     systemctl restart docker
     
     echo ""
-    echo -e "${YELLOW}Running Docker validations ...${NC}"
+    echo -e "${YELLOW}Running Docker validation ...${NC}"
     echo ""
 
     docker run --rm hello-world > /dev/null
     
-    echo ""
-    echo -e "${GREEN}Docker installed and validated - installation successfull${NC}"
+    echo -e "${GREEN}Docker installed, configurred and validated!${NC}"
 }
 
 install_filebrowser() {
@@ -78,10 +77,9 @@ install_filebrowser() {
 
     
     # Interactive Port Selection
-    echo -e "${YELLOW} enter web GUI port for Filebrowser Quantum (default: 8088):${NC}"
+    echo -e "${YELLOW}Enter web GUI port for Filebrowser Quantum (default: 8088):${NC}"
     read -r USER_PORT
     PORT=${USER_PORT:-8088}
-    echo ""
 
     # Architecture check
     ARCH=$(dpkg --print-architecture)
@@ -89,7 +87,7 @@ install_filebrowser() {
         echo -e "${YELLOW}warning: architecture is not amd64 - proceeding with amd64 binary${NC}"
     fi
 
-    echo -e "${YELLOW}downloading and installing Filebrowser Quantum ...${NC}"
+    echo -e "${YELLOW}Downloading and installing Filebrowser Quantum ...${NC}"
     echo ""
 
     # Download and install binary
@@ -97,7 +95,8 @@ install_filebrowser() {
     chmod +x linux-amd64-filebrowser
     mv linux-amd64-filebrowser /usr/local/bin/filebrowser
 
-    echo -e "${YELLOW}configuring Filebrowser Quantum ...${NC}"
+    echo ""
+    echo -e "${YELLOW}Configuring Filebrowser Quantum ...${NC}"
     echo ""
 
     # Prepare directories
@@ -145,7 +144,7 @@ EOF
     systemctl restart filebrowser
 
     echo ""
-    echo -e "${YELLOW}waiting for Filebrowser Quantum to initialize ...${NC}"
+    echo -e "${YELLOW}Waiting for Filebrowser Quantum to initialize ...${NC}"
     sleep 3
     echo ""
 
@@ -153,16 +152,16 @@ EOF
     RAW_LOG=$(journalctl -u filebrowser -n 100 | grep "Generated initial admin password" | tail -n 1)
     if [ -n "$RAW_LOG" ]; then
         PASSWORD=$(journalctl -u filebrowser -n 100 | grep "Generated initial admin password" | tail -n 1 | awk '{print $NF}')
-        echo -e "${YELLOW}====================================================${NC}"
-        echo -e "${YELLOW}                                                         "
-        echo -e "${GREEN}    Filebrowser Quantum - running ...${NC}                "
-        echo -e "${YELLOW}   -- URL: http://${HOSTNAME}:${PORT}${NC}               "
-        echo -e "${YELLOW}   -- User: administrator${NC}                           "
-        echo -e "${YELLOW}   -- Password: ${GREEN}${PASSWORD}${NC}                 "
-        echo -e "${YELLOW}                                                         "
-        echo -e "${YELLOW}====================================================${NC}"
+        echo -e "${YELLOW}====================================${NC}"
+        echo -e "${YELLOW}                                         "
+        echo -e "${YELLOW} Filebrowser Quantum running ...${NC}    "
+        echo -e "${YELLOW} -- URL: http://${HOSTNAME}:${PORT}${NC} "
+        echo -e "${YELLOW} -- User: administrator${NC}             "
+        echo -e "${YELLOW} -- Password: ${GREEN}${PASSWORD}${NC}   "
+        echo -e "${YELLOW}                                         "
+        echo -e "${YELLOW}====================================${NC}"
     else
-        echo -e "${RED}could not find initial password. If needed - check logs manually: journalctl -u filebrowser -n 100${NC}"
+        echo -e "${RED}Could not find initial password. If needed - check logs manually: journalctl -u filebrowser -n 100${NC}"
     fi
 
     echo ""
