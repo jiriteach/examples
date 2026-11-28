@@ -46,7 +46,7 @@ install_docker() {
     apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 
     echo ""
-    echo -e "${YELLOW}Configuring Docker for remote access ...${NC}"
+    echo -e "${YELLOW}Configuring Docker ...${NC}"
     echo ""
 
     mkdir -p /etc/systemd/system/docker.service.d
@@ -62,12 +62,12 @@ EOF
     systemctl restart docker
     
     echo ""
-    echo -e "${YELLOW}Running Docker validation ...${NC}"
+    echo -e "${YELLOW}Checking Docker ...${NC}"
     echo ""
 
     docker run --rm hello-world > /dev/null
     
-    echo -e "${GREEN}Docker installed, configured and validated!${NC}"
+    echo -e "${RED}Docker installed, configured and checked!${NC}"
 }
 
 install_filebrowser() {
