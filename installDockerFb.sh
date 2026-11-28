@@ -151,7 +151,7 @@ EOF
     # Retrieve and present the initial password
     RAW_LOG=$(journalctl -u filebrowser -n 100 | grep "Generated initial admin password" | tail -n 1)
     if [ -n "$RAW_LOG" ]; then
-        PASSWORD=*** "$RAW_LOG" | awk '{print $NF}')
+        PASSWORD=$(journalctl -u filebrowser -n 100 | grep "Generated initial admin password" | tail -n 1 | awk '{print $NF}')
         echo -e "${YELLOW}====================================================${NC}"
         echo -e "${YELLOW}                                                         "
         echo -e "${GREEN}    Filebrowser Quantum - running ...${NC}                "
