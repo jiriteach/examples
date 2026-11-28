@@ -170,7 +170,7 @@ EOF
 
 # --- Main Menu ---
 
-echo "-- select option to install:"
+echo "--"
 options=("Install Docker" "Install Filebrowser Quantum" "Install Both (Bundle)" "Exit")
 select opt in "${options[@]}"; do
     case $opt in
